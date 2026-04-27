@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  h1 Partida en curs
+
+  .game-layout
+    .panel
+      h2 Jugador
+      p Usuari: #{username}
+      #player-color
+      #game-status
+      button#ready-button(type="button") Listo
+      button#reset-button(type="button") Reiniciar partida
+
+    .panel
+      h2 Tauler
+      #board.board
+
+    .panel
+      h2 Puntuació
+      #scoreboard
+      #winner-box
+
+  script.
+    const username = "#{username}";
+    const playerId = "#{playerId}";
+    const roomId = "#{roomId}";
+  script(src="/js/game.js")

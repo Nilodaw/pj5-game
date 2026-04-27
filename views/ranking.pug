@@ -1,0 +1,19 @@
+extends layout
+
+block content
+  h1 Rànquing de jugadors
+  p Aquesta pàgina carrega les dades amb XMLHttpRequest (XHR2 + ArrayBuffer).
+
+  table.ranking-table
+    thead
+      tr
+        th Posició
+        th Usuari
+        th Partides
+        th Victòries
+        th Empats
+    tbody#ranking-body
+      tr
+        td(colspan="5") Carregant dades...
+
+  script(src="/js/ranking.js")

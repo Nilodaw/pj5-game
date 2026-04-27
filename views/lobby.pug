@@ -1,0 +1,26 @@
+extends layout
+
+block content
+  h1 Lobby
+  p Usuari: #{username}
+  p Sala: #{room.id}
+  p Estat: #{room.status}
+  p Jugadors connectats: #{room.players.length} / 2
+
+  ul
+    each p in room.players
+      li #{p.username} - #{p.color}
+
+  if room.players.length === 2
+    a(href=`/game/play?username=${encodeURIComponent(username)}&playerId=${encodeURIComponent(player.playerId)}&roomId=${encodeURIComponent(room.id)}`) Entrar a la partida
+  else
+    p Esperant un altre jugador...
+    script.
+      const usernameValue = "#{username}";
+      const playerIdValue = "#{player.playerId}";
+      const roomIdValue = "#{room.id}";
+
+      setTimeout(() => {
+        const url = `/game/lobby?username=${encodeURIComponent(usernameValue)}&playerId=${encodeURIComponent(playerIdValue)}&roomId=${encodeURIComponent(roomIdValue)}`;
+        window.location.href = url;
+      }, 2000);

@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  h1 Joc 2 jugadors
+  form(action="/login" method="POST")
+    label(for="username") Nom d'usuari
+    input(type="text" name="username" id="username" required)
+    button(type="submit") Entrar
+
+  if error
+    p.error= error
